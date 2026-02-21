@@ -7,7 +7,7 @@ const SmoothScroll = () => {
     const lenis = new Lenis({
   duration: 2.2,       
   smoothWheel: true,
-  smoothTouch: true,
+//   smoothTouch: true,
 });
 
     function raf(time: number) {

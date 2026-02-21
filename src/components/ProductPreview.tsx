@@ -267,15 +267,17 @@ const ProductPreview = () => {
       }
 
       map.addSource("route", {
-        type: "geojson",
-        data: {
-          type: "Feature",
-          geometry: {
-            type: "LineString",
-            coordinates: circle,
-          },
-        },
-      });
+  type: "geojson",
+  data: {
+    type: "Feature",
+    properties: {}, 
+    geometry: {
+      type: "LineString",
+      coordinates: circle,
+    },
+  },
+});
+
 
       map.addLayer({
         id: "route-line",

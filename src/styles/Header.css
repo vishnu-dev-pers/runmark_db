@@ -1,0 +1,67 @@
+/* ---------------- Header Base ---------------- */
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(7, 11, 16, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Inner Layout */
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Brand */
+
+.brand-name {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+/* Powered by */
+
+.powered {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.mio {
+  font-weight: 600;
+  color: #00ff88;
+  letter-spacing: 0.1em;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 600px) {
+  .header-inner {
+    padding: 1rem 1.2rem;
+  }
+
+  .brand-name {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+  }
+
+  .powered {
+    font-size: 0.65rem;
+  }
+}
