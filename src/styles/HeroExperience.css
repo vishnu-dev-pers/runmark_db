@@ -1,0 +1,112 @@
+.hero-container {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: #06090f;
+  font-family: "Inter", sans-serif;
+  color: white;
+}
+
+/* Gradient Layer */
+.hero-gradient {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+      circle at 30% 40%,
+      rgba(0, 255, 136, 0.15),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 70% 60%,
+      rgba(0, 180, 255, 0.12),
+      transparent 50%
+    );
+  z-index: 0;
+}
+
+/* Orb */
+.hero-orb {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,136,0.6), rgba(0,0,0,0));
+  filter: blur(50px);
+  position: absolute;
+  z-index: 1;
+}
+
+/* Notification */
+.notification {
+  position: absolute;
+  top: 70px;
+  width: 92%;
+  max-width: 380px;
+  background: rgba(25, 33, 42, 0.85);
+  backdrop-filter: blur(20px);
+  padding: 18px;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.notification-title {
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.notification-message {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.notification-hint {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  opacity: 0.4;
+}
+
+/* Message Area */
+.message-area {
+  text-align: center;
+  max-width: 600px;
+  padding: 2rem;
+  z-index: 2;
+}
+
+.message-text {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: -0.5px;
+}
+
+.cursor {
+  opacity: 0.6;
+}
+
+.typing-dots {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  opacity: 0.5;
+}
+
+.scroll-hint {
+  margin-top: 3rem;
+  font-size: 1rem;
+  opacity: 0.6;
+}
