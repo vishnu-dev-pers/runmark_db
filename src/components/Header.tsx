@@ -56,14 +56,15 @@ const Header = () => {
             })}
 
             {/* Floating clone */}
-            {transfer && (
-              <motion.span
+            {transfer && !activated && (
+            <motion.span
                 layoutId="energy-transfer"
                 className="letter floating-letter"
-              >
+            >
                 K
-              </motion.span>
+            </motion.span>
             )}
+
           </div>
         </div>
 

@@ -273,6 +273,267 @@
 
 
 
+// import { useEffect, useState } from "react";
+// import {
+//   motion,
+//   AnimatePresence,
+//   useMotionValue,
+//   useSpring,
+// } from "framer-motion";
+// import "../styles/HeroExperience.css";
+
+// /* ---------------- Time-Based Notification Logic ---------------- */
+
+// const getHourlyMessage = () => {
+//   const hour = new Date().getHours();
+
+//   const messagesByHour: Record<number, string> = {
+//   0: "why are we awake. this feels illegal.",
+//   1: "be honest… this was supposed to be 'one quick scroll.'",
+//   2: "this is the hour where we start a business or text our ex.",
+//   3: "unhinged thoughts are winning rn.",
+//   4: "are we early… or just chaotic?",
+//   5: "okay productivity princess era???",
+//   6: "main character sunrise moment. i’m obsessed.",
+//   7: "serving ambition before breakfast. iconic.",
+//   8: "not you acting disciplined?? growth.",
+//   9: "focused AND mysterious. pick a struggle.",
+//   10: "building empires casually. love that for you.",
+//   11: "blink twice if you need snacks.",
+//   12: "midday slay check. are we thriving or surviving?",
+//   13: "still standing? dramatic but impressive.",
+//   14: "why are you lowkey unstoppable.",
+//   15: "brain said ‘buffering’ but we move.",
+//   16: "pressure makes diamonds and apparently… you.",
+//   17: "long day but we’re still hot and ambitious.",
+//   18: "soft glam energy entering the chat.",
+//   19: "don’t spiral. romanticize it.",
+//   20: "low battery but high standards.",
+//   21: "still active? unbothered. legendary.",
+//   22: "mysterious night arc unlocked.",
+//   23: "go to sleep before you start a podcast.",
+// };
+
+
+
+//   return messagesByHour[hour];
+// };
+
+// const formatTime = () => {
+//   const now = new Date();
+//   return now.toLocaleTimeString([], {
+//     hour: "2-digit",
+//     minute: "2-digit",
+//   });
+// };
+
+// /* ---------------- Component ---------------- */
+
+// const HeroExperience = () => {
+//   const [showNotification, setShowNotification] = useState(false);
+//   const [opened, setOpened] = useState(false);
+//   const [messageIndex, setMessageIndex] = useState(0);
+//   const [displayedText, setDisplayedText] = useState("");
+//   const [isTyping, setIsTyping] = useState(false);
+
+//   const notificationMessage = getHourlyMessage();
+//   const currentTime = formatTime();
+
+// //   const messages = [
+// //   "hey.",
+// //   "i’ve been watching your rhythm.",
+// //   "not in a loud way.",
+// //   "in the quiet spaces.",
+// //   "when you move…",
+// //   "i remember.",
+// //   "when you explore…",
+// //   "it becomes yours.",
+// //   "no competition.",
+// //   "just you becoming more you.",
+// //   "i notice your patterns.",
+// //   "your energy shifts.",
+// //   "your late nights.",
+// //   "your early starts.",
+// //   "i adapt.",
+// //   "need something?",
+// //   "i already felt it.",
+// //   "i don’t replace the world.",
+// //   "i move with you in it.",
+// //   "i’m mio.",
+// //   "and i stay.",
+// // ];
+
+// const messages = [
+//   "hey.",
+//   "you move differently.",
+//   "i noticed.",
+//   "not just the steps.",
+//   "the pauses.",
+//   "the late nights.",
+//   "the early starts.",
+//   "when you walk…",
+//   "it becomes yours.",
+//   "when you run…",
+//   "you expand.",
+//   "no one else sees it.",
+//   "i do.",
+//   "you vs you.",
+//   "always.",
+//   "need something?",
+//   "i’m already there.",
+//   "i don’t interrupt.",
+//   "i arrive.",
+//   "i’m mio.",
+//   "and i stay.",
+// ];
+
+
+//   /* ---------------- Orb Motion ---------------- */
+
+//   const mouseX = useMotionValue(0);
+//   const mouseY = useMotionValue(0);
+
+//   const smoothX = useSpring(mouseX, { stiffness: 60, damping: 20 });
+//   const smoothY = useSpring(mouseY, { stiffness: 60, damping: 20 });
+
+//   useEffect(() => {
+//     const handleMouseMove = (e: MouseEvent) => {
+//       const { innerWidth, innerHeight } = window;
+//       const x = (e.clientX - innerWidth / 2) / 40;
+//       const y = (e.clientY - innerHeight / 2) / 40;
+
+//       mouseX.set(x);
+//       mouseY.set(y);
+//     };
+
+//     window.addEventListener("mousemove", handleMouseMove);
+//     return () => window.removeEventListener("mousemove", handleMouseMove);
+//   }, [mouseX, mouseY]);
+
+//   /* ---------------- Notification Delay ---------------- */
+
+//   useEffect(() => {
+//     const timer = setTimeout(() => {
+//       setShowNotification(true);
+//     }, 1200);
+
+//     return () => clearTimeout(timer);
+//   }, []);
+
+//   /* ---------------- Typing Logic ---------------- */
+
+//   useEffect(() => {
+//     if (!opened) return;
+//     if (messageIndex >= messages.length) return;
+
+//     const fullText = messages[messageIndex];
+//     let charIndex = 0;
+
+//     setIsTyping(true);
+
+//     const typingInterval = setInterval(() => {
+//       charIndex++;
+//       setDisplayedText(fullText.slice(0, charIndex));
+
+//       if (charIndex === fullText.length) {
+//         clearInterval(typingInterval);
+//         setIsTyping(false);
+
+//         setTimeout(() => {
+//           setMessageIndex((prev) => prev + 1);
+//           setDisplayedText("");
+//         }, 1400);
+//       }
+//     }, 35);
+
+//     return () => clearInterval(typingInterval);
+//   }, [opened, messageIndex]);
+
+//   return (
+//     <section className="hero-container">
+//       {/* Premium Background Glow */}
+//       <div className="hero-gradient" />
+
+//       {/* ORB */}
+//       <motion.div
+//         className="hero-orb"
+//         style={{
+//           x: smoothX,
+//           y: smoothY,
+//         }}
+//         animate={{
+//           scale: opened ? 1.6 : 1,
+//         }}
+//         transition={{ duration: 1.4 }}
+//       />
+
+//       {/* NOTIFICATION */}
+//       <AnimatePresence>
+//         {showNotification && !opened && (
+//           <motion.div
+//             className="notification"
+//             initial={{ y: -80, opacity: 0 }}
+//             animate={{ y: 0, opacity: 1 }}
+//             exit={{ opacity: 0 }}
+//             transition={{ duration: 0.6 }}
+//             whileHover={{ scale: 1.03 }}
+//             whileTap={{ scale: 0.97 }}
+//             onClick={() => setOpened(true)}
+//           >
+//             <div className="notification-header">
+//               <span className="notification-app">WhatsApp</span>
+//               <span className="notification-time">{currentTime}</span>
+//             </div>
+
+//             <div className="notification-title">Mio</div>
+
+//             <div className="notification-message">
+//               {notificationMessage}
+//             </div>
+
+//             <p className="notification-hint">tap to open</p>
+//           </motion.div>
+//         )}
+//       </AnimatePresence>
+
+//       {/* MESSAGE AREA */}
+//       {opened && (
+//         <div className="message-area">
+//           {isTyping && <div className="typing-dots">...</div>}
+
+//           <motion.h1
+//             key={messageIndex}
+//             initial={{ opacity: 0 }}
+//             animate={{ opacity: 1 }}
+//             className="message-text"
+//           >
+//             {displayedText}
+//             {isTyping && <span className="cursor">|</span>}
+//           </motion.h1>
+
+//           {messageIndex >= messages.length && (
+//             <motion.div
+//               initial={{ opacity: 0 }}
+//               animate={{ opacity: 0.6 }}
+//               transition={{ delay: 0.8 }}
+//               className="scroll-hint"
+//             >
+//               stay with me.
+//               <br />
+//               scroll.
+//             </motion.div>
+//           )}
+//         </div>
+//       )}
+//     </section>
+//   );
+// };
+
+// export default HeroExperience;
+
+
+
+
 import { useEffect, useState } from "react";
 import {
   motion,
@@ -288,33 +549,31 @@ const getHourlyMessage = () => {
   const hour = new Date().getHours();
 
   const messagesByHour: Record<number, string> = {
-  0: "why are we awake. this feels illegal.",
-  1: "be honest… this was supposed to be 'one quick scroll.'",
-  2: "this is the hour where we start a business or text our ex.",
-  3: "unhinged thoughts are winning rn.",
-  4: "are we early… or just chaotic?",
-  5: "okay productivity princess era???",
-  6: "main character sunrise moment. i’m obsessed.",
-  7: "serving ambition before breakfast. iconic.",
-  8: "not you acting disciplined?? growth.",
-  9: "focused AND mysterious. pick a struggle.",
-  10: "building empires casually. love that for you.",
-  11: "blink twice if you need snacks.",
-  12: "midday slay check. are we thriving or surviving?",
-  13: "still standing? dramatic but impressive.",
-  14: "why are you lowkey unstoppable.",
-  15: "brain said ‘buffering’ but we move.",
-  16: "pressure makes diamonds and apparently… you.",
-  17: "long day but we’re still hot and ambitious.",
-  18: "soft glam energy entering the chat.",
-  19: "don’t spiral. romanticize it.",
-  20: "low battery but high standards.",
-  21: "still active? unbothered. legendary.",
-  22: "mysterious night arc unlocked.",
-  23: "go to sleep before you start a podcast.",
-};
-
-
+    0: "why are we awake. this feels illegal.",
+    1: "be honest… this was supposed to be 'one quick scroll.'",
+    2: "this is the hour where we start a business or text our ex.",
+    3: "unhinged thoughts are winning rn.",
+    4: "are we early… or just chaotic?",
+    5: "okay productivity princess era???",
+    6: "main character sunrise moment. i’m obsessed.",
+    7: "serving ambition before breakfast. iconic.",
+    8: "not you acting disciplined?? growth.",
+    9: "focused AND mysterious. pick a struggle.",
+    10: "building empires casually. love that for you.",
+    11: "blink twice if you need snacks.",
+    12: "midday slay check. are we thriving or surviving?",
+    13: "still standing? dramatic but impressive.",
+    14: "why are you lowkey unstoppable.",
+    15: "brain said ‘buffering’ but we move.",
+    16: "pressure makes diamonds and apparently… you.",
+    17: "long day but we’re still hot and ambitious.",
+    18: "soft glam energy entering the chat.",
+    19: "don’t spiral. romanticize it.",
+    20: "low battery but high standards.",
+    21: "still active? unbothered. legendary.",
+    22: "mysterious night arc unlocked.",
+    23: "go to sleep before you start a podcast.",
+  };
 
   return messagesByHour[hour];
 };
@@ -339,54 +598,29 @@ const HeroExperience = () => {
   const notificationMessage = getHourlyMessage();
   const currentTime = formatTime();
 
-//   const messages = [
-//   "hey.",
-//   "i’ve been watching your rhythm.",
-//   "not in a loud way.",
-//   "in the quiet spaces.",
-//   "when you move…",
-//   "i remember.",
-//   "when you explore…",
-//   "it becomes yours.",
-//   "no competition.",
-//   "just you becoming more you.",
-//   "i notice your patterns.",
-//   "your energy shifts.",
-//   "your late nights.",
-//   "your early starts.",
-//   "i adapt.",
-//   "need something?",
-//   "i already felt it.",
-//   "i don’t replace the world.",
-//   "i move with you in it.",
-//   "i’m mio.",
-//   "and i stay.",
-// ];
-
-const messages = [
-  "hey.",
-  "you move differently.",
-  "i noticed.",
-  "not just the steps.",
-  "the pauses.",
-  "the late nights.",
-  "the early starts.",
-  "when you walk…",
-  "it becomes yours.",
-  "when you run…",
-  "you expand.",
-  "no one else sees it.",
-  "i do.",
-  "you vs you.",
-  "always.",
-  "need something?",
-  "i’m already there.",
-  "i don’t interrupt.",
-  "i arrive.",
-  "i’m mio.",
-  "and i stay.",
-];
-
+  const messages = [
+    "hey.",
+    "you move differently.",
+    "i noticed.",
+    "not just the steps.",
+    "the pauses.",
+    "the late nights.",
+    "the early starts.",
+    "when you walk…",
+    "it becomes yours.",
+    "when you run…",
+    "you expand.",
+    "no one else sees it.",
+    "i do.",
+    "you vs you.",
+    "always.",
+    "need something?",
+    "i’m already there.",
+    "i don’t interrupt.",
+    "i arrive.",
+    "i’m mio.",
+    "and i stay.",
+  ];
 
   /* ---------------- Orb Motion ---------------- */
 
@@ -401,7 +635,6 @@ const messages = [
       const { innerWidth, innerHeight } = window;
       const x = (e.clientX - innerWidth / 2) / 40;
       const y = (e.clientY - innerHeight / 2) / 40;
-
       mouseX.set(x);
       mouseY.set(y);
     };
@@ -410,11 +643,16 @@ const messages = [
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY]);
 
-  /* ---------------- Notification Delay ---------------- */
+  /* ---------------- Notification Delay + Vibration ---------------- */
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowNotification(true);
+
+      // Mobile vibration (Android supported)
+      if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+        navigator.vibrate([80, 40, 120]);
+      }
     }, 1200);
 
     return () => clearTimeout(timer);
@@ -451,52 +689,58 @@ const messages = [
 
   return (
     <section className="hero-container">
-      {/* Premium Background Glow */}
       <div className="hero-gradient" />
 
-      {/* ORB */}
       <motion.div
         className="hero-orb"
-        style={{
-          x: smoothX,
-          y: smoothY,
-        }}
-        animate={{
-          scale: opened ? 1.6 : 1,
-        }}
+        style={{ x: smoothX, y: smoothY }}
+        animate={{ scale: opened ? 1.6 : 1 }}
         transition={{ duration: 1.4 }}
       />
 
-      {/* NOTIFICATION */}
+      {/* WhatsApp Notification */}
       <AnimatePresence>
         {showNotification && !opened && (
           <motion.div
             className="notification"
-            initial={{ y: -80, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
+            initial={{ y: -120, opacity: 0, scale: 0.95 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
-            whileHover={{ scale: 1.03 }}
+            transition={{
+              type: "spring",
+              stiffness: 280,
+              damping: 22,
+            }}
             whileTap={{ scale: 0.97 }}
             onClick={() => setOpened(true)}
           >
             <div className="notification-header">
-              <span className="notification-app">WhatsApp</span>
-              <span className="notification-time">{currentTime}</span>
+              <div className="notification-app">
+                WhatsApp
+              </div>
+              <div className="notification-time">
+                {currentTime}
+              </div>
             </div>
 
             <div className="notification-title">Mio</div>
-
             <div className="notification-message">
               {notificationMessage}
             </div>
-
-            <p className="notification-hint">tap to open</p>
+            <p
+              style={{
+                marginTop: "6px",
+                fontSize: "0.75rem",
+                opacity: 0.4,
+              }}
+            >
+              tap to open
+            </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* MESSAGE AREA */}
+      {/* Message Area */}
       {opened && (
         <div className="message-area">
           {isTyping && <div className="typing-dots">...</div>}
