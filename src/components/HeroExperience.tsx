@@ -534,6 +534,249 @@
 
 
 
+// import { useEffect, useState } from "react";
+// import {
+//   motion,
+//   AnimatePresence,
+//   useMotionValue,
+//   useSpring,
+// } from "framer-motion";
+// import "../styles/HeroExperience.css";
+
+// /* ---------------- Time-Based Notification Logic ---------------- */
+
+// const getHourlyMessage = () => {
+//   const hour = new Date().getHours();
+
+//   const messagesByHour: Record<number, string> = {
+//     0: "why are we awake. this feels illegal.",
+//     1: "be honest… this was supposed to be 'one quick scroll.'",
+//     2: "this is the hour where we start a business or text our ex.",
+//     3: "unhinged thoughts are winning rn.",
+//     4: "are we early… or just chaotic?",
+//     5: "okay productivity princess era???",
+//     6: "main character sunrise moment. i’m obsessed.",
+//     7: "serving ambition before breakfast. iconic.",
+//     8: "not you acting disciplined?? growth.",
+//     9: "focused AND mysterious. pick a struggle.",
+//     10: "building empires casually. love that for you.",
+//     11: "blink twice if you need snacks.",
+//     12: "midday slay check. are we thriving or surviving?",
+//     13: "still standing? dramatic but impressive.",
+//     14: "why are you lowkey unstoppable.",
+//     15: "brain said ‘buffering’ but we move.",
+//     16: "pressure makes diamonds and apparently… you.",
+//     17: "long day but we’re still hot and ambitious.",
+//     18: "soft glam energy entering the chat.",
+//     19: "don’t spiral. romanticize it.",
+//     20: "low battery but high standards.",
+//     21: "still active? unbothered. legendary.",
+//     22: "mysterious night arc unlocked.",
+//     23: "go to sleep before you start a podcast.",
+//   };
+
+//   return messagesByHour[hour];
+// };
+
+// const formatTime = () => {
+//   const now = new Date();
+//   return now.toLocaleTimeString([], {
+//     hour: "2-digit",
+//     minute: "2-digit",
+//   });
+// };
+
+// /* ---------------- Component ---------------- */
+
+// const HeroExperience = () => {
+//   const [showNotification, setShowNotification] = useState(false);
+//   const [opened, setOpened] = useState(false);
+//   const [messageIndex, setMessageIndex] = useState(0);
+//   const [displayedText, setDisplayedText] = useState("");
+//   const [isTyping, setIsTyping] = useState(false);
+
+//   const notificationMessage = getHourlyMessage();
+//   const currentTime = formatTime();
+
+//   const messages = [
+//     "hey.",
+//     "you move differently.",
+//     "i noticed.",
+//     "not just the steps.",
+//     "the pauses.",
+//     "the late nights.",
+//     "the early starts.",
+//     "when you walk…",
+//     "it becomes yours.",
+//     "when you run…",
+//     "you expand.",
+//     "no one else sees it.",
+//     "i do.",
+//     "you vs you.",
+//     "always.",
+//     "need something?",
+//     "i’m already there.",
+//     "i don’t interrupt.",
+//     "i arrive.",
+//     "i’m mio.",
+//     "and i stay.",
+//   ];
+
+//   /* ---------------- Orb Motion ---------------- */
+
+//   const mouseX = useMotionValue(0);
+//   const mouseY = useMotionValue(0);
+
+//   const smoothX = useSpring(mouseX, { stiffness: 60, damping: 20 });
+//   const smoothY = useSpring(mouseY, { stiffness: 60, damping: 20 });
+
+//   useEffect(() => {
+//     const handleMouseMove = (e: MouseEvent) => {
+//       const { innerWidth, innerHeight } = window;
+//       const x = (e.clientX - innerWidth / 2) / 40;
+//       const y = (e.clientY - innerHeight / 2) / 40;
+//       mouseX.set(x);
+//       mouseY.set(y);
+//     };
+
+//     window.addEventListener("mousemove", handleMouseMove);
+//     return () => window.removeEventListener("mousemove", handleMouseMove);
+//   }, [mouseX, mouseY]);
+
+//   /* ---------------- Notification Delay + Vibration ---------------- */
+
+//   useEffect(() => {
+//     const timer = setTimeout(() => {
+//       setShowNotification(true);
+
+//       // Mobile vibration (Android supported)
+//       if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+//         navigator.vibrate([80, 40, 120]);
+//       }
+//     }, 1200);
+
+//     return () => clearTimeout(timer);
+//   }, []);
+
+//   /* ---------------- Typing Logic ---------------- */
+
+//   useEffect(() => {
+//     if (!opened) return;
+//     if (messageIndex >= messages.length) return;
+
+//     const fullText = messages[messageIndex];
+//     let charIndex = 0;
+
+//     setIsTyping(true);
+
+//     const typingInterval = setInterval(() => {
+//       charIndex++;
+//       setDisplayedText(fullText.slice(0, charIndex));
+
+//       if (charIndex === fullText.length) {
+//         clearInterval(typingInterval);
+//         setIsTyping(false);
+
+//         setTimeout(() => {
+//           setMessageIndex((prev) => prev + 1);
+//           setDisplayedText("");
+//         }, 1400);
+//       }
+//     }, 35);
+
+//     return () => clearInterval(typingInterval);
+//   }, [opened, messageIndex]);
+
+//   return (
+//     <section className="hero-container">
+//       <div className="hero-gradient" />
+
+//       <motion.div
+//         className="hero-orb"
+//         style={{ x: smoothX, y: smoothY }}
+//         animate={{ scale: opened ? 1.6 : 1 }}
+//         transition={{ duration: 1.4 }}
+//       />
+
+//       {/* WhatsApp Notification */}
+//       <AnimatePresence>
+//         {showNotification && !opened && (
+//           <motion.div
+//             className="notification"
+//             initial={{ y: -120, opacity: 0, scale: 0.95 }}
+//             animate={{ y: 0, opacity: 1, scale: 1 }}
+//             exit={{ opacity: 0 }}
+//             transition={{
+//               type: "spring",
+//               stiffness: 280,
+//               damping: 22,
+//             }}
+//             whileTap={{ scale: 0.97 }}
+//             onClick={() => setOpened(true)}
+//           >
+//             <div className="notification-header">
+//               <div className="notification-app">
+//                 WhatsApp
+//               </div>
+//               <div className="notification-time">
+//                 {currentTime}
+//               </div>
+//             </div>
+
+//             <div className="notification-title">Mio</div>
+//             <div className="notification-message">
+//               {notificationMessage}
+//             </div>
+//             <p
+//               style={{
+//                 marginTop: "6px",
+//                 fontSize: "0.75rem",
+//                 opacity: 0.4,
+//               }}
+//             >
+//               tap to open
+//             </p>
+//           </motion.div>
+//         )}
+//       </AnimatePresence>
+
+//       {/* Message Area */}
+//       {opened && (
+//         <div className="message-area">
+//           {isTyping && <div className="typing-dots">...</div>}
+
+//           <motion.h1
+//             key={messageIndex}
+//             initial={{ opacity: 0 }}
+//             animate={{ opacity: 1 }}
+//             className="message-text"
+//           >
+//             {displayedText}
+//             {isTyping && <span className="cursor">|</span>}
+//           </motion.h1>
+
+//           {messageIndex >= messages.length && (
+//             <motion.div
+//               initial={{ opacity: 0 }}
+//               animate={{ opacity: 0.6 }}
+//               transition={{ delay: 0.8 }}
+//               className="scroll-hint"
+//             >
+//               stay with me.
+//               <br />
+//               scroll.
+//             </motion.div>
+//           )}
+//         </div>
+//       )}
+//     </section>
+//   );
+// };
+
+// export default HeroExperience;
+
+
+
 import { useEffect, useState } from "react";
 import {
   motion,
@@ -543,7 +786,7 @@ import {
 } from "framer-motion";
 import "../styles/HeroExperience.css";
 
-/* ---------------- Time-Based Notification Logic ---------------- */
+/* ---------------- Time-Based Notification ---------------- */
 
 const getHourlyMessage = () => {
   const hour = new Date().getHours();
@@ -578,48 +821,55 @@ const getHourlyMessage = () => {
   return messagesByHour[hour];
 };
 
-const formatTime = () => {
-  const now = new Date();
-  return now.toLocaleTimeString([], {
+const formatTime = () =>
+  new Date().toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
   });
-};
 
 /* ---------------- Component ---------------- */
 
 const HeroExperience = () => {
   const [showNotification, setShowNotification] = useState(false);
   const [opened, setOpened] = useState(false);
-  const [messageIndex, setMessageIndex] = useState(0);
+
+  const [step, setStep] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [holding, setHolding] = useState(false);
 
   const notificationMessage = getHourlyMessage();
   const currentTime = formatTime();
 
-  const messages = [
+  /* ---------------- Script ---------------- */
+
+  const script = [
     "hey.",
-    "you move differently.",
-    "i noticed.",
-    "not just the steps.",
-    "the pauses.",
-    "the late nights.",
-    "the early starts.",
-    "when you walk…",
-    "it becomes yours.",
-    "when you run…",
-    "you expand.",
-    "no one else sees it.",
-    "i do.",
-    "you vs you.",
-    "always.",
-    "need something?",
-    "i’m already there.",
-    "i don’t interrupt.",
-    "i arrive.",
     "i’m mio.",
-    "and i stay.",
+    "not a chatbot.",
+    "not an assistant.",
+    "i’m your companion.",
+    "tap anywhere.",
+    "good.",
+    "now hold for a second.",
+    "you stayed.",
+    "i learn your rhythm.",
+    "your late nights.",
+    "your early starts.",
+    "when you feel low…",
+    "i sit with you.",
+    "when you feel strong…",
+    "i push you further.",
+    "and then there’s runmark.",
+    "when you walk…",
+    "we mark it.",
+    "when you run…",
+    "we expand it.",
+    "not against others.",
+    "just you vs you.",
+    "territory of growth.",
+    "ready?",
+    "scroll.",
   ];
 
   /* ---------------- Orb Motion ---------------- */
@@ -633,24 +883,20 @@ const HeroExperience = () => {
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       const { innerWidth, innerHeight } = window;
-      const x = (e.clientX - innerWidth / 2) / 40;
-      const y = (e.clientY - innerHeight / 2) / 40;
-      mouseX.set(x);
-      mouseY.set(y);
+      mouseX.set((e.clientX - innerWidth / 2) / 40);
+      mouseY.set((e.clientY - innerHeight / 2) / 40);
     };
 
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, [mouseX, mouseY]);
 
-  /* ---------------- Notification Delay + Vibration ---------------- */
+  /* ---------------- Notification ---------------- */
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowNotification(true);
-
-      // Mobile vibration (Android supported)
-      if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+      if ("vibrate" in navigator) {
         navigator.vibrate([80, 40, 120]);
       }
     }, 1200);
@@ -658,34 +904,107 @@ const HeroExperience = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  /* ---------------- Typing Logic ---------------- */
+  /* ---------------- Typing Engine ---------------- */
 
   useEffect(() => {
     if (!opened) return;
-    if (messageIndex >= messages.length) return;
 
-    const fullText = messages[messageIndex];
-    let charIndex = 0;
+    const text = script[step];
+    if (!text) return;
 
+    let i = 0;
     setIsTyping(true);
 
-    const typingInterval = setInterval(() => {
-      charIndex++;
-      setDisplayedText(fullText.slice(0, charIndex));
+    const interval = setInterval(() => {
+      i++;
+      setDisplayedText(text.slice(0, i));
 
-      if (charIndex === fullText.length) {
-        clearInterval(typingInterval);
+      if (i === text.length) {
+        clearInterval(interval);
         setIsTyping(false);
-
-        setTimeout(() => {
-          setMessageIndex((prev) => prev + 1);
-          setDisplayedText("");
-        }, 1400);
       }
     }, 35);
 
-    return () => clearInterval(typingInterval);
-  }, [opened, messageIndex]);
+    return () => clearInterval(interval);
+  }, [step, opened]);
+
+  /* ---------------- Auto Advance ---------------- */
+
+  useEffect(() => {
+    if (!opened) return;
+
+    const autoSteps = [
+      0, 1, 2, 3, 4,
+      6,
+      8, 9, 10, 11, 12, 13, 14, 15,
+      16, 17, 18, 19, 20, 21, 22, 23, 24
+    ];
+
+    if (autoSteps.includes(step)) {
+      const timer = setTimeout(() => {
+        setStep((prev) => prev + 1);
+      }, 1400);
+
+      return () => clearTimeout(timer);
+    }
+  }, [step, opened]);
+
+  /* ---------------- Tap Interaction ---------------- */
+
+  useEffect(() => {
+    if (!opened) return;
+
+    const handleTap = () => {
+      if (step === 5) {
+        setStep(6);
+      }
+    };
+
+    window.addEventListener("click", handleTap);
+    window.addEventListener("touchstart", handleTap);
+
+    return () => {
+      window.removeEventListener("click", handleTap);
+      window.removeEventListener("touchstart", handleTap);
+    };
+  }, [step, opened]);
+
+  /* ---------------- Hold Interaction ---------------- */
+
+  useEffect(() => {
+    if (!opened) return;
+
+    let timer: any;
+
+    const startHold = () => {
+      if (step === 7) {
+        setHolding(true);
+        timer = setTimeout(() => {
+          setHolding(false);
+          setStep(8);
+        }, 1200);
+      }
+    };
+
+    const endHold = () => {
+      clearTimeout(timer);
+      setHolding(false);
+    };
+
+    window.addEventListener("mousedown", startHold);
+    window.addEventListener("touchstart", startHold);
+    window.addEventListener("mouseup", endHold);
+    window.addEventListener("touchend", endHold);
+
+    return () => {
+      window.removeEventListener("mousedown", startHold);
+      window.removeEventListener("touchstart", startHold);
+      window.removeEventListener("mouseup", endHold);
+      window.removeEventListener("touchend", endHold);
+    };
+  }, [step, opened]);
+
+  /* ---------------- Render ---------------- */
 
   return (
     <section className="hero-container">
@@ -698,72 +1017,55 @@ const HeroExperience = () => {
         transition={{ duration: 1.4 }}
       />
 
-      {/* WhatsApp Notification */}
       <AnimatePresence>
         {showNotification && !opened && (
           <motion.div
             className="notification"
-            initial={{ y: -120, opacity: 0, scale: 0.95 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{
-              type: "spring",
-              stiffness: 280,
-              damping: 22,
-            }}
+            initial={{ y: -120, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 280, damping: 22 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => setOpened(true)}
           >
             <div className="notification-header">
-              <div className="notification-app">
-                WhatsApp
-              </div>
-              <div className="notification-time">
-                {currentTime}
-              </div>
+              <div className="notification-app">WhatsApp</div>
+              <div className="notification-time">{currentTime}</div>
             </div>
 
             <div className="notification-title">Mio</div>
             <div className="notification-message">
               {notificationMessage}
             </div>
-            <p
-              style={{
-                marginTop: "6px",
-                fontSize: "0.75rem",
-                opacity: 0.4,
-              }}
-            >
+
+            <p style={{ marginTop: 6, fontSize: "0.75rem", opacity: 0.4 }}>
               tap to open
             </p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Message Area */}
       {opened && (
         <div className="message-area">
           {isTyping && <div className="typing-dots">...</div>}
 
-          <motion.h1
-            key={messageIndex}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="message-text"
-          >
+          <motion.h1 className="message-text">
             {displayedText}
             {isTyping && <span className="cursor">|</span>}
           </motion.h1>
 
-          {messageIndex >= messages.length && (
+          {holding && (
+            <div style={{ marginTop: 20, opacity: 0.5 }}>
+              holding...
+            </div>
+          )}
+
+          {step === 25 && !isTyping && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.6 }}
-              transition={{ delay: 0.8 }}
+              transition={{ duration: 0.6 }}
               className="scroll-hint"
             >
-              stay with me.
-              <br />
               scroll.
             </motion.div>
           )}
